@@ -1,3 +1,8 @@
+<img width="1450" height="946" alt="image" src="https://github.com/user-attachments/assets/00457104-1d55-4aac-af3a-2fa289526a6b" />
+<img width="1446" height="592" alt="image" src="https://github.com/user-attachments/assets/6dfa95a6-f49b-496b-8bfe-b86d56bd6753" />
+<img width="1452" height="915" alt="image" src="https://github.com/user-attachments/assets/4e549545-d6c8-4c22-91d0-2581b73ac0a3" />
+
+
 # MedBud
 
 MedBud is a Vite web app for four saved classifiers:
