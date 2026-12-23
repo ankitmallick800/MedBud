@@ -13,7 +13,10 @@ export function Layout() {
           <span className="mark" aria-hidden="true">
             M
           </span>
-          <strong>MedBud</strong>
+          <span className="brand-text">
+            <strong>MedBud</strong>
+            <small>BY ANKIT MALLICK</small>
+          </span>
         </NavLink>
         <nav className="nav" aria-label="Prediction systems">
           <NavLink to="/" end className={navClass}>

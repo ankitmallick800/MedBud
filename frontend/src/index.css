@@ -78,7 +78,9 @@ a { color: inherit; }
   font-size: 1.4rem;
 }
 
+.brand-text { display: grid; gap: 4px; line-height: 1.2; }
 .brand strong { font-size: 1.15rem; font-weight: 560; }
+.brand small { font-size: 0.6875rem; letter-spacing: 0.09em; color: #d9d0c3; }
 .side-note { margin-top: auto; color: #d9d0c3; font-size: 0.78rem; }
 
 .nav { display: flex; flex-direction: column; gap: 4px; }
@@ -115,7 +117,7 @@ h2 { margin: 0; font-size: 1.45rem; }
   text-transform: uppercase;
 }
 .lede { font-size: 1.08rem; color: #3c362f; }
-.meta, .primary-line, .status { color: var(--muted); font-size: 0.9rem; }
+.example-hint, .meta, .primary-line, .status { color: var(--muted); font-size: 0.9rem; }
 .meta { margin-top: 10px; }
 .disclaimer, .banner {
   margin-top: 16px;
@@ -171,7 +173,7 @@ h2 { margin: 0; font-size: 1.45rem; }
 }
 
 .form-card { padding: 18px; }
-.example-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.example-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
 fieldset { margin: 18px 0 0; padding: 0; border: 0; }
 legend {
@@ -195,7 +197,11 @@ legend {
 label { font-size: 0.92rem; font-weight: 560; }
 .unit { color: var(--muted); font-size: 0.78rem; }
 
-input, select {
+.gender-options { display: flex; gap: 24px; }
+.gender-options label { display: flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; }
+.gender-options input { margin: 0; width: 18px; height: 18px; accent-color: var(--teal); cursor: pointer; }
+
+input:not([type="radio"]), select {
   width: 100%;
   min-height: 44px;
   padding: 10px 12px;

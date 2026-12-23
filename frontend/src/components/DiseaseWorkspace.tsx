@@ -131,13 +131,17 @@ function FieldControl({ diseaseId, field, value, onChange }: FieldControlProps) 
 }
 
 export function DiseaseWorkspace({ disease }: DiseaseWorkspaceProps) {
+  const isDiabetes = disease.id === "diabetes";
+  const [gender, setGender] = useState<"Male" | "Female" | null>(null);
   const [values, setValues] = useState<Record<string, string>>(() => blankValues(disease.fields));
   const [result, setResult] = useState<Prediction | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const requestId = useRef(0);
   const resultRef = useRef<HTMLDivElement>(null);
-  const groups = groupFields(disease.fields);
+  const groups = groupFields(disease.fields.filter(
+    (field) => !isDiabetes || field.key !== "Pregnancies" || gender === "Female",
+  ));
 
   useEffect(() => {
     if (!result || !window.matchMedia("(max-width: 980px)").matches) {
@@ -150,21 +154,28 @@ export function DiseaseWorkspace({ disease }: DiseaseWorkspaceProps) {
     setValues((current) => ({ ...current, [key]: next }));
   }
 
-  function loadExample(example: ExampleCase) {
-    setValues(valuesFromExample(example));
+  function resetPrediction() {
+    requestId.current += 1;
+    setPending(false);
     setResult(null);
     setError(null);
   }
 
+  function loadExample(example: ExampleCase) {
+    if (isDiabetes) setGender("Female");
+    setValues(valuesFromExample(example));
+    resetPrediction();
+  }
+
   function clearForm() {
+    setGender(null);
     setValues(blankValues(disease.fields));
-    setResult(null);
-    setError(null);
+    resetPrediction();
   }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const problem = validate(disease, values);
+    const problem = isDiabetes && !gender ? "Select a gender." : validate(disease, values);
     if (problem) {
       setError(problem);
       setResult(null);
@@ -210,7 +221,34 @@ export function DiseaseWorkspace({ disease }: DiseaseWorkspaceProps) {
           <button type="button" className="button ghost" onClick={clearForm}>
             Clear
           </button>
+          <span className="example-hint">Select Positive or Negative to fill the form with sample values.</span>
         </div>
+
+        {isDiabetes && (
+          <fieldset>
+            <legend>Gender</legend>
+            <div className="gender-options">
+              {(["Male", "Female"] as const).map((option) => (
+                <label key={option}>
+                  <input
+                    type="radio"
+                    name="gender"
+                    value={option}
+                    checked={gender === option}
+                    required
+                    onChange={() => {
+                      setGender(option);
+                      // The diabetes model always requires a pregnancy count.
+                      updateField("Pregnancies", option === "Male" ? "0" : "");
+                      resetPrediction();
+                    }}
+                  />
+                  {option}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
 
         {groups.map((group) => (
           <fieldset key={group.name}>
